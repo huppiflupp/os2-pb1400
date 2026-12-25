@@ -56,7 +56,7 @@ Without `RANGE`, a disk with an Apple partition map is not offered to OS/2 at al
 the serial port. `make` does not notice changed switches: use another `B=` directory.
 
 `os2.elf` can be started from the
-[graphical boot menu](https://github.com/huppiflupp/netbsd-pb1400/tree/main/bootmenu), where OS/2 has key 7.
+[graphical boot menu](https://github.com/huppiflupp/bootmenu-pb1400), where OS/2 has key 7.
 
 ## Things we learned
 
@@ -70,6 +70,19 @@ the serial port. `make` does not notice changed switches: use another `B=` direc
 - IBM's `_start` copies the exception vectors without `dcbst`/`icbi`. The emulator does not show this.
 - Three messages "duplicate IT Lev Segs for Task" followed by idling mean that processes ended while their DLLs were being
   initialised. A page of `DOSCALLS.DLL` deliberately filled with zeros gives the same picture in the emulator.
+
+## The PowerBook 1400 projects
+
+| Repository | What it is |
+|---|---|
+| [bootmenu-pb1400](https://github.com/huppiflupp/bootmenu-pb1400) | graphical boot menu that starts all of them |
+| [netbsd-pb1400](https://github.com/huppiflupp/netbsd-pb1400) | NetBSD, and the MAME driver for the PowerBook 1400 |
+| [beos-pb1400](https://github.com/huppiflupp/beos-pb1400) | BeOS R5 |
+| [rhapsody-pb1400](https://github.com/huppiflupp/rhapsody-pb1400) | Apple Rhapsody DR2 |
+| [winnt-pb1400](https://github.com/huppiflupp/winnt-pb1400) | Windows NT 4.0 |
+| [aros-pb1400](https://github.com/huppiflupp/aros-pb1400) | AROS |
+| **os2-pb1400** (this one) | OS/2 Warp (PowerPC Edition) |
+| [adb-pico](https://github.com/huppiflupp/adb-pico) | Raspberry Pi Pico as an ADB keyboard, for remote control |
 
 ## How this was made
 
