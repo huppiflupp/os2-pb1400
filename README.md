@@ -7,6 +7,10 @@ the same for PCI Power Macs (based on commit 8e5739e).
 **There is no OS/2 in this repository**, only our own code, patches and instructions. You need your own image of the CD. The
 patched CD contains IBM's files and may not be passed on; please don't ask for it.
 
+<img src="photos/logo.jpg" width="360" alt="PowerBook 1400cs/133 showing the OS/2 Warp logo and kernel messages of the diagnosis build">
+
+As far as it gets on the real machine: the logo, with the kernel messages of the diagnosis build behind it.
+
 ## Status, 25 December 2026
 
 - **Emulator (MAME):** installation from CD, start from disk, the Workplace Shell in 800×600 with 256 colours, keyboard, pointer,
