@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# LOGOVID, the start-up logo's server, looks for a 640 x 480 x 8 mode only. With none in the list it still reports success and
+# draws at address 0, over itself: its first line that crosses into a device mapping faults for ever. The mode it asks for and
+# the screen it lays out (width and bytes a line, height, logo area, message lines) become the PowerBook's 800 x 600.
+file /OS2/LOGOVID
+patch-at 0x20024 80020000 20030000
+patch-at 0x20028 e0010000 58020000
+patch-sym lvs_screen+0x20 80026039 20036039
+patch-sym lvs_screen+0x2c e0014039 58024039
+patch-sym lvs_screen+0xac 19008039 20008039
+patch-sym lvs_screen+0xe4 9e016039 16026039
+patch-sym lvs_screen+0xf0 cc016039 44026039

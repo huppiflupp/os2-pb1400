@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# The installer's two text-screen programs, like LOGOVID (patch 58), accept a 640 x 480 x 8 mode only: the mode they search
+# for and the size they keep for the screen become the PowerBook's 800 x 600.
+file /PERSONAL/INSMAIN
+patch-at 0x227b8 80026039 20036039
+patch-at 0x227c4 e0016039 58026039
+patch-at 0x24d6c 80020c2c 20030c2c
+patch-at 0x24d78 e0010c2c 58020c2c
+file /PERSONAL/INSMAIN2
+patch-at 0x5ec8 80026039 20036039
+patch-at 0x5ed4 e0016039 58026039
+patch-at 0x672c 80020c2c 20030c2c
+patch-at 0x6738 e0010c2c 58020c2c

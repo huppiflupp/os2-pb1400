@@ -1,0 +1,38 @@
+/* OS/2 Warp (PowerPC Edition) PMI file for the PowerBook 1400's display. After powermac-os2's control.pmi (GPL-2.0-only).
+ * The kernel service has set the mode; the palette goes through the VGA DAC ports, which it emulates. */
+
+[PMIVersion]
+
+        1.0
+
+[Hardware]
+
+BusType         = PCI
+OEMString       = "Apple PowerBook 1400, 800x600x8"
+DACString       = "ECSC CLUT"
+Version         = "ECSC"
+TotalMemory     = 0x100000
+MemoryIOAddress = 0x00000000
+PortIOAddress   = 0x00000000
+Endian          = LITTLE
+
+[comment]
+        Graphics Mode: 800 x 600 x 256 colors.
+
+[ModeInfo]
+        ModeAttributes   = 0x18
+        BytesPerScanLine = 800
+        XResolution      = 800
+        YResolution      = 600
+        TextRows         = 37
+        BitsPerPixel     = 8
+        NumberOfPlanes   = 1
+        PageLength       = 480000
+        SaveSize         = 480000
+        BufferAddress    = 0x0E000000
+        ApertureSize     = 0x00100000
+
+[SetMode]
+
+ outb(0x3c6, 0xff);
+

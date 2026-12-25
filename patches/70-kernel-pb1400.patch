@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# The Microkernel on the PowerBook 1400: stubs that lead to the kernel service (ksvc/), see src/kernel-pb.S.
+file /MK/MK_TEST.PPC
+grow-segment 0 0x6ED00
+asm src/kernel-pb.S 9fc2a1ad9338

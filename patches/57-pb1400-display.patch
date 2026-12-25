@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# The PowerBook's display for OS/2's video server: the adapter the kernel service presents in slot 13, with the shadow
+# frame buffer as its memory. After powermac-os2's 57-control-display.patch.
+file /MK/RDF.STZ
+replace-text 'CMOS_type1:' '#Apple PowerBook 1400 display\r\n3106B:\r\n        dev_class       = PB1400\r\n        adap_name       = "Apple PowerBook 1400 display"\r\n        pci_access      = "1"\r\n        setting         = "io:io_3c0:3c0-3ca"\r\n        setting         = "io:io_3cc:3cc"\r\n        setting         = "io:io_3b4:3b4-3b5"\r\n        setting         = "io:io_3ba:3ba"\r\n        setting         = "io:io_3d4:3d4-3d5"\r\n        setting         = "io:io_3da:3da"\r\n        setting         = "io:io_3ce:3ce-3cf"\r\n        setting         = "mem:video_mem1:e000000-e0fffff"\r\n\r\nCMOS_type1:'
+file /OS2/VIDEOPMI.LST
+replace-text 'DESCRIPTION   = "STB Nitro Cirrus 5434 PCI"' 'DESCRIPTION   = "STB Nitro Cirrus 5434 PCI"\r\nPB1400:\r\n   ID            = 0003106B\r\n   PMI_SUPPORT   = "pb1400.pmi"\r\n   DESCRIPTION   = "Apple PowerBook 1400, 800x600"'
+add /OS2/PB1400.PMI src/pb1400.pmi
+file /SYSFILES.LST
+replace-text 'os2/wp_9100.pmi|*os2/wp_9100.pmi' 'os2/wp_9100.pmi|*os2/wp_9100.pmi\r\nos2/pb1400.pmi|*os2/pb1400.pmi'

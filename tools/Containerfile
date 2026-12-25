@@ -1,0 +1,2 @@
+FROM docker.io/library/debian:trixie
+RUN apt-get update && apt-get install -y --no-install-recommends clang lld llvm python3 make mtools xorriso binutils-powerpc-linux-gnu && rm -rf /var/lib/apt/lists/*
